@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio - Votre Nom</title>
+  <meta name="description" content="Portfolio personnel - Développeur passionné créant des expériences numériques uniques" />
+  <meta name="author" content="Votre Nom" />
+  <meta property="og:title" content="Portfolio - Votre Nom" />
+  <meta property="og:description" content="Développeur passionné créant des expériences numériques uniques" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --background: hsl(220, 20%, 6%);
+      --foreground: hsl(210, 20%, 92%);
+      --primary: hsl(168, 45%, 42%);
+      --primary-foreground: hsl(220, 20%, 6%);
+      --muted-foreground: hsl(215, 15%, 55%);
+      --hero-gradient: linear-gradient(135deg, hsl(168, 45%, 42%) 0%, hsl(180, 35%, 35%) 50%, hsl(200, 30%, 32%) 100%);
+      --glow-color: hsl(168, 45%, 42%);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* ===== BACKGROUND ELEMENTS ===== */
+    .bg-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      pointer-events: none;
+      transition: transform 0.3s ease-out;
+    }
+
+    .bg-orb--1 {
+      top: 20%;
+      left: -8rem;
+      width: 24rem;
+      height: 24rem;
+      background: hsla(168, 45%, 42%, 0.1);
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .bg-orb--2 {
+      bottom: 20%;
+      right: -8rem;
+      width: 24rem;
+      height: 24rem;
+      background: hsla(168, 45%, 42%, 0.05);
+      animation: float 6s ease-in-out infinite;
+      animation-delay: 3s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+
+    /* ===== GRID PATTERN ===== */
+    .grid-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.02;
+      background-image: 
+        linear-gradient(var(--foreground) 1px, transparent 1px),
+        linear-gradient(90deg, var(--foreground) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    /* ===== CONTENT ===== */
+    .hero__content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 1.5rem;
+      max-width: 900px;
+    }
+
+    .hero__title {
+      font-size: clamp(3rem, 10vw, 8rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeSlideUp 0.8s ease-out 0.2s forwards;
+    }
+
+    .hero__title-gradient {
+      background: var(--hero-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 60px hsla(168, 45%, 42%, 0.4);
+    }
+
+    .hero__subtitle {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: var(--muted-foreground);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeSlideUp 0.8s ease-out 0.4s forwards;
+    }
+
+    .hero__cta-wrapper {
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeSlideUp 0.8s ease-out 0.6s forwards;
+    }
+
+    /* ===== BUTTON ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem 2.5rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--primary-foreground);
+      background: var(--primary);
+      border: none;
+      border-radius: 0.75rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 40px hsla(168, 45%, 42%, 0.4);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn__icon {
+      width: 1.25rem;
+      height: 1.25rem;
+      transition: transform 0.3s ease;
+    }
+
+    .btn:hover .btn__icon {
+      transform: translateX(4px);
+    }
+
+    /* ===== DECORATIVE LINE ===== */
+    .hero__line {
+      position: absolute;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%) scaleX(0);
+      width: 8rem;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, hsla(168, 45%, 42%, 0.5), transparent);
+      animation: scaleLine 1.2s ease-out 0.8s forwards;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeSlideUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes scaleLine {
+      to {
+        transform: translateX(-50%) scaleX(1);
+      }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .bg-orb {
+        width: 16rem;
+        height: 16rem;
+      }
+      
+      .hero__content {
+        padding: 1rem;
+      }
+
+      .btn {
+        padding: 0.875rem 2rem;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="hero" id="hero">
+    <!-- Background Orbs -->
+    <div class="bg-orb bg-orb--1" id="orb1"></div>
+    <div class="bg-orb bg-orb--2" id="orb2"></div>
+    
+    <!-- Grid Pattern -->
+    <div class="grid-pattern"></div>
+
+    <!-- Hero Content -->
+    <div class="hero__content">
+      <h1 class="hero__title">
+        <span>Votre </span>
+        <span class="hero__title-gradient">Nom</span>
+      </h1>
+      
+      <p class="hero__subtitle">
+        Développeur passionné créant des expériences numériques uniques et mémorables
+      </p>
+
+      <div class="hero__cta-wrapper">
+        <button class="btn" id="ctaButton">
+          Voir mes projets
+          <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Decorative Line -->
+    <div class="hero__line"></div>
+  </main>
+
+  <script>
+    // ===== DOM ELEMENTS =====
+    document.addEventListener('DOMContentLoaded', function() {
+      const ctaButton = document.getElementById('ctaButton');
+      const hero = document.getElementById('hero');
+      const orb1 = document.getElementById('orb1');
+      const orb2 = document.getElementById('orb2');
+
+      // ===== BUTTON CLICK HANDLER =====
+      ctaButton.addEventListener('click', function() {
+        // Visual feedback
+        this.style.transform = 'scale(0.95)';
+        
+        setTimeout(() => {
+          this.style.transform = '';
+          // Add your navigation logic here
+          console.log('Navigation vers les projets...');
+        }, 150);
+      });
+
+      // ===== PARALLAX EFFECT ON MOUSE MOVE =====
+      let rafId = null;
+      
+      hero.addEventListener('mousemove', function(e) {
+        if (rafId) {
+          cancelAnimationFrame(rafId);
+        }
+        
+        rafId = requestAnimationFrame(() => {
+          const x = (e.clientX / window.innerWidth - 0.5) * 30;
+          const y = (e.clientY / window.innerHeight - 0.5) * 30;
+
+          orb1.style.transform = `translate(${x}px, ${y}px)`;
+          orb2.style.transform = `translate(${-x}px, ${-y}px)`;
+        });
+      });
+
+      // ===== RESET ON MOUSE LEAVE =====
+      hero.addEventListener('mouseleave', function() {
+        orb1.style.transition = 'transform 0.5s ease-out';
+        orb2.style.transition = 'transform 0.5s ease-out';
+        orb1.style.transform = 'translate(0, 0)';
+        orb2.style.transform = 'translate(0, 0)';
+        
+        setTimeout(() => {
+          orb1.style.transition = 'transform 0.1s ease-out';
+          orb2.style.transition = 'transform 0.1s ease-out';
+        }, 500);
+      });
+
+      // ===== KEYBOARD ACCESSIBILITY =====
+      ctaButton.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          this.click();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
